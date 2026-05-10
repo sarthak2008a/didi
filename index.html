@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Responsive Profile</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row; /* Side by side on desktop */
+            width: 100%;
+            max-width: 1200px;
+            gap: 40px;
+            align-items: center;
+        }
+
+        /* TEXT SECTION */
+        .text-side {
+            flex: 1;
+            text-align: left;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem); /* Adjusts size based on screen */
+            line-height: 1.1;
+            color: #1a1a1a;
+        }
+
+        .quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: #555;
+            margin-top: 15px;
+        }
+
+        /* IMAGE SECTION */
+        .image-side {
+            flex: 1.2;
+            position: relative;
+            width: 100%;
+        }
+
+        .main-img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 5; /* Keeps the photo shape consistent */
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* SOCIAL BUTTONS */
+        .social-box {
+            position: absolute;
+            right: -15px;
+            bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .btn {
+            background: #1a1a1a;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 50px 0 0 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: -5px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            transform: translateX(-10px);
+            background: #333;
+        }
+
+        .icon {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* MOBILE ADJUSTMENTS */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column; /* Stack vertically on phones */
+                text-align: center;
+                gap: 30px;
+            }
+
+            .text-side {
+                order: 1; /* Text stays at the top */
+                padding-right: 0;
+            }
+
+            .image-side {
+                order: 2; /* Image goes below text */
+                max-width: 500px; /* Prevents image from being too huge on tablets */
+            }
+
+            .social-box {
+                right: 0; /* Align buttons to edge on mobile */
+                bottom: 20px;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="text-side">
+            <h1>Aman Raj </h1>
+            <p class="quote">"Love ❤️"</p>
+        </div>
+
+        <div class="image-side">
+            <img src="./aman1.jpeg" alt="Profile Photo" class="main-img">
+
+            <div class="social-box">
+                <a href="https://www.snapchat.com/add/theaman_raj" target="_blank" class="btn">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3670/3670166.png" class="icon">
+                    Snapchat
+                </a>
+
+                <a href="https://www.instagram.com/aman.raj_124/" target="_blank" class="btn">
+                    <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" class="icon" style="filter:invert(1)">
+                    Instagram
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
